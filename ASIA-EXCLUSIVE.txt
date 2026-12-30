@@ -1,0 +1,10 @@
+PetitPlanetRelayUI.ASIA — Asia Exclusive fork
+
+Base: ptpltools-cn-main
+Region: asia
+Server host: 43.92.83.233
+Game port: 5341
+UID prefix: 8
+Key RVAs: key1=0x53155E8, key2=0x53155F0, flag=0x530FE40
+
+Only the Asia region profile is included. CN functionality and the CN codebase are retained as the base.

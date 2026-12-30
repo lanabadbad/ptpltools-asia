@@ -1,0 +1,22 @@
+{
+  "defaultRegion": "asia",
+  "regions": [
+    {
+      "id": "asia",
+      "label": "Asia",
+      "shortLabel": "Asia",
+      "timeZone": "SGT / CST / UTC+8 (Singapore / Beijing)",
+      "playerBase": "East Asia, Southeast Asia, South Asia, and Oceania",
+      "gamePort": 5341,
+      "uidPrefix": "8",
+      "serverHosts": [
+        "43.92.83.233"
+      ],
+      "keyRvas": {
+        "key1": "0x53155E8",
+        "key2": "0x53155F0",
+        "flag": "0x530FE40"
+      }
+    }
+  ]
+}
