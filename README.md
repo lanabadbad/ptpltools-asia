@@ -1,232 +1,218 @@
-<div align="center">
+# PetitPlanet Relay UI — Asia Edition
 
-<img src="server/data/ui/app-192.png" alt="星布谷地 本地抓包助手" width="140" height="140" />
+**English · Asia Exclusive**
 
-# 星布谷地 · 本地抓包助手
+A local packet-analysis and automation companion for *Petit Planet*. This repository is an Asia-focused fork based on **[Legebriand/ptpltools-cn](https://github.com/Legebriand/ptpltools-cn)**.
 
-**简体中文**
+[![Source](https://img.shields.io/badge/source-Legebriand%2Fptpltools--cn-blue)](https://github.com/Legebriand/ptpltools-cn)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-237483)](https://github.com/Legebriand/ptpltools-cn)
+[![Runtime](https://img.shields.io/badge/Node.js-bundled%20runtime-2f7d57)](https://nodejs.org/)
+[![Region](https://img.shields.io/badge/region-Asia%20only-4a9f76)](#asia-region)
+[![Network](https://img.shields.io/badge/network-local%20only%20%7C%20127.0.0.1-54665e)](#privacy-and-network-boundary)
 
-《星布谷地》（Petit Planet）纯本地封包雷达与自动化小助手（ptpltools 国服 / 多区服增强分支）
+The tool uses local UDP packet capture and protocol decoding to provide a creature radar, adaptive auto-capture, gathering automation, cooking and eating automation, daily reward collection, event handling, quick travel, and session-key management.
 
-[![Stars](https://img.shields.io/github/stars/Legebriand/ptpltools-cn?color=d6a24a)](https://github.com/Legebriand/ptpltools-cn/stargazers)
-[![平台](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-237483)](https://github.com/Legebriand/ptpltools-cn)
-[![运行环境](https://img.shields.io/badge/Node.js-内置运行时%20·%20零第三方依赖-2f7d57)](https://github.com/Legebriand/ptpltools-cn)
-[![区服](https://img.shields.io/badge/区服-国服%20CN%20·%20NA%20·%20EU%20·%20Asia%20·%20港澳台-4a9f76)](https://github.com/Legebriand/ptpltools-cn)
-[![边界](https://img.shields.io/badge/网络-纯本地运行%20·%20仅监听%20127.0.0.1-54665e)](https://github.com/Legebriand/ptpltools-cn)
+**Fork lineage:** This project is based on [Legebriand/ptpltools-cn](https://github.com/Legebriand/ptpltools-cn), which builds on [ptpltools](https://github.com/goodbyeandgoodriddance/ptpltools). This is an independent community fork and is not an official game project.
 
-基于本机 UDP 封包抓取与协议解析，覆盖实时生物雷达、自适应自动捕捉、砍树挖矿瞬移采集、自动料理与进食、12 来源每日领奖、飞流星/漂流星事件与密钥热管理。
-
-Fork 自 [ptpltools](https://github.com/goodbyeandgoodriddance/ptpltools) · 纯 Node.js 内置模块 · WinDivert 封包捕获 · 游戏术语参照 [MaaPetit](https://github.com/architect9331/MaaPetit)
-
-[打开本地仪表盘](http://127.0.0.1:8787/) · [快速开始](#快速开始) · [功能一览](#功能一览) · [每日领奖](#每日领奖来源对照) · [配置说明](#配置说明) · [故障排查](#故障排查)
-
-</div>
+[Open the local dashboard](http://127.0.0.1:8787/) · [Quick start](#quick-start) · [Features](#features) · [Daily rewards](#daily-reward-sources) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting)
 
 > [!CAUTION]
->
-> 本项目基于 [ptpltools](https://github.com/goodbyeandgoodriddance/ptpltools) 修改，仅供个人学习与技术研究使用，与游戏官方无任何关联。
+> This project is intended for personal learning and technical research. It is not affiliated with, endorsed by, or supported by the game's developer or publisher.
 
-## 免责声明与风险提示
+## Disclaimer and risk notice
 
 > [!NOTE]
->
-> 本工具在本机通过 WinDivert 抓取并解密游戏自身的 UDP 封包，通过回放或构造协议请求实现自动化，**不向游戏进程注入代码、不修改游戏文件**。核心作弊逻辑基于网络数据包；部分区服按上游方式一次性读取 4096 字节 XOR 密钥表，国服（China）因进程内存保护改为从流量自动推导会话密钥 K0。
+> The tool captures and decodes the game's UDP traffic locally through WinDivert. Automation replays or constructs protocol requests. It does **not** inject code into the game process or modify game files. This does not mean that the game's operator authorizes its use.
 
-1. **用途声明**：本项目仅用于个人学习网络协议分析与自动化技术，属于非营利性的开源学习工具，请勿用于商业盈利或任何非法用途。
-2. **版权归属**：游戏名称、图标与文本素材的著作权均归游戏开发商与运营商所有。本项目与《星布谷地》官方运营团队没有任何隶属关系。
-3. **完全免费**：本项目在 GitHub 免费公开。若你付费购买了本工具的打包或整合版本，请立即向商家申请退款。
-4. **风险自担**：请遵守《星布谷地》用户协议与相关法律法规。因使用本工具导致的账号异常、功能限制、收益追缴、封禁或物品误耗等风险，均由使用者自行承担。
+1. **Intended use:** Provided for personal learning, network-protocol analysis, and automation research. Do not use it for commercial profit or unlawful purposes.
+2. **Copyright:** The game name, icons, and game text belong to their respective developers and publishers. This project has no official relationship with the *Petit Planet* team.
+3. **Free distribution:** The project is publicly available on GitHub. If you paid for a repackaged copy, contact the seller for a refund.
+4. **Use at your own risk:** Follow the game's terms of service and applicable laws. Users are responsible for account restrictions, penalties, item loss, or other consequences resulting from use.
 
 > [!CAUTION]
->
-> 「不注入代码、不改游戏文件」**不等于**运营方许可。游戏官方仍可能依据用户协议与反外挂规则采取限制或封禁措施。官方条款可参考：国服 [《用户协议》](https://planet.mihoyo.com/terms/user) / [《隐私政策》](https://planet.mihoyo.com/terms/privacy) ｜ 国际服 [《用户协议》](https://planet.hoyoverse.com/en-us/terms/user) / [《隐私政策》](https://planet.hoyoverse.com/en-us/terms/privacy)。
+> Not injecting code and not modifying game files do **not** imply authorization from the game operator. Use may still violate the game's terms or anti-cheat rules and could result in account restrictions. Review the applicable official [Terms of Service](https://planet.hoyoverse.com/en-us/terms/user) and [Privacy Policy](https://planet.hoyoverse.com/en-us/terms/privacy).
 
-## 运行环境与获取
+## Requirements and download
 
-- **系统要求**：Windows 10 / 11（64 位），已安装《星布谷地》并能正常登录游戏。
-- **无需环境配置**：已内置 `runtime\node.exe`（Node.js 26），纯原生 ESM，零第三方 npm 依赖。
-- **获取方式**：直接下载本仓库 ZIP 完整解压，或执行 `git clone https://github.com/Legebriand/ptpltools-asia.git`。**请完整解压整个文件夹后再运行**，不要只把 `.cmd` 单独拷出来。
-- **权限要求**：启动时需要管理员权限（UAC），供 WinDivert 网络抓包驱动挂载使用。
+- **Operating system:** Windows 10 or Windows 11, 64-bit.
+- **Game:** *Petit Planet* installed and able to sign in.
+- **Runtime:** A bundled `runtime\node.exe` is included. The project uses native Node.js modules and does not require third-party npm packages.
+- **Download:** Download the repository ZIP and extract the entire folder. Do not copy only the `.cmd` launcher.
+- **Permissions:** Administrator approval (UAC) is required at startup so the WinDivert packet-capture driver can be loaded.
 
-## 快速开始
+## Quick start
 
-1. **解压文件夹**：放到任意普通目录（例如 `C:\PetitPlanet-Tool`），避免放在需要特殊权限的系统目录深处。
-2. **启动本工具**：双击 `Start-PetitPlanet.cmd` 并同意 UAC 提示。
-   - 此发行版为 Asia Exclusive，启动器固定使用 Asia 区服，不提供其他区服选择：
+1. Extract the complete folder to a normal directory, for example `C:\PetitPlanet-Tool`. Avoid protected Windows system directories.
+2. Double-click `Start-PetitPlanet.cmd` and approve the UAC prompt.
+3. Start *Petit Planet* (process name: `PetitPlanet`). If the game was already running before the tool started, switch scenes once after entering the game so the tool can observe a fresh scene packet.
+4. Open the dashboard at `http://127.0.0.1:8787/` and check the connection/status indicator.
 
-     | 区服 | 时区 | 覆盖范围 |
-     | --- | --- | --- |
-     | **Asia** | SGT / CST / UTC+8 | 东亚、东南亚、南亚、大洋洲 |
+To stop the components, double-click `Stop-PetitPlanet.cmd`, or close the associated Node.js processes.
 
-   - `region` 固定写为 `asia`；启动器会在每次启动时重新锁定为 Asia。
-   - 启动器会自动拉起本地中继、网页仪表盘和 WinDivert 代理：
+## Asia region
 
-     | 服务 | 地址 |
-     | --- | --- |
-     | 网页仪表盘 | `http://127.0.0.1:8787/`（自动打开浏览器） |
-     | 本地中继（relay） | `127.0.0.1:9443` |
+This distribution is **Asia Exclusive**. The launcher fixes the region to `asia`; no other region selection is provided.
 
-3. **启动游戏**：运行《星布谷地》（进程名 `PetitPlanet`）。若游戏先于工具启动，进游戏后请**切换一次场景**以抓到新的场景包。
-4. **确认状态**：网页顶部状态胶囊显示「每秒自动刷新」即已就绪。页面是**简体中文暖色纸感界面**，保留原版配色与图标。
+| Setting | Value |
+| --- | --- |
+| Region ID | `asia` |
+| Region mode | Asia only |
+| Client configuration | `region: "asia"` |
+| Local dashboard | `http://127.0.0.1:8787/` |
+| Local relay | `127.0.0.1:9443` |
 
-> [!TIP]
->
-> 国服密钥通过登录时的 `cmd 102` 流量推导，因此**国服强烈建议先启动本工具、再登录游戏**。停止全部组件双击 `Stop-PetitPlanet.cmd` 即可（或直接关闭两个 node 进程）。
+The launcher starts the local relay, web dashboard, and WinDivert proxy. The region is re-applied by the launcher at startup.
 
-## 功能一览
+## Features
 
-- 🎯 **自适应自动捕捉**：手动抓一只生物学会请求模板后，按服务器限速自动收紧间隔、提高并发，逼近最快安全速率；支持鱼类、赶海生物与昆虫，可选「跳过 1★」。返回码 `145`（力气为 0）时自动停捕保护。
-- 🪓 **砍树挖矿与瞬移采集**：默认采用 [Photon](https://github.com/TunAnh0711/PetitPlanet-Photon) 风格 `auto_seek` 瞬移靠近采集并自动拾取掉落（斧头 `796`、镐斧 `796`，陨星矿 `39009` 自动切铲子 `5628`）；默认每棵砍 4 刀、每矿挖 6 刀，支持「仅挖陨星矿」与纯就近手动模式，结束自动还原位置。
-- 🌠 **流星事件**：独立开关自动捕捉「飞流星」（捕虫网 `236` / cmd `125`）与拾取「漂流星」（cmd `943` / `0x03af`），参考 [Photon](https://github.com/TunAnh0711/PetitPlanet-Photon) 限速节奏（0.45s/2 次捕捉、0.30s/3 次拾取）并按目标指数退避。
-- 🍳 **自动料理（自动烹饪 + 自动进食）**：灶台手动做一次菜、手动吃一次食物即可学习模板；保持常备料理库存，在**力气 ≤ 阈值**（默认 `5`）时优先吃 0–2 号便携餐格（或背包食物）与「便携餐食包」（快捷键 `Z`）；带恢复确认（3 秒 +3）与连续失败 60 秒熔断保护。
-- 💰 **自动出售**：去一次格连商店或手动卖一次物品学会出售 NPC（格连）；一键按每批最多 99 只卖出全部可出售生物（含**焕彩**个体），保留作物、料理与工具，支持每 1–10 小时定时出售。
-- 🧭 **快速传送**：自动记录游戏内每一次真实传送点位，支持重命名、删除与一键传送。
-- 📅 **每日领奖**：内置 6 个实机验证来源开箱即用，其余 6 个来源手动领一次即可自动学习模板回放，支持一键领取所选与随时停止。
-- 🔍 **实时生物雷达与捕捉记录**：实时附近生物表（官方中文名 `nameZh`、类别、稀有度星级、距离与坐标），支持稀有度筛选和逐行手动「捕捉」；捕捉记录对**焕彩**个体显示「焕彩 ✨」标记与提示音。
-- 🔑 **密钥热管理**：会话卡片显示密钥来源与字节长度，支持热重读 `keys-key1.bin`、网页直接导入密钥（`.bin` / hex / base64 / read-key JSON）立即生效并自动开启「手动密钥锁定」。
-- 🐛 **调试模式**：详细同步/封包注入决策日志、「记录所有数据包」全量 JSONL 抓包开关、一键复制与清空；关闭调试模式不会丢失已记录日志（同步镜像到 `server\debug.log`）。
+- 🎯 **Adaptive auto-capture:** Manually capture one creature to let the tool learn a request template. It then adjusts request intervals and concurrency in response to server rate limits. Supports fish, shore creatures, and insects, with an option to skip 1-star targets. Auto-capture stops as a safeguard when the server returns code `145` (insufficient stamina).
+- 🪓 **Tree chopping, mining, and teleport-assisted gathering:** Uses an `auto_seek`-style approach to move near a target and collect drops automatically. Supports meteorite-ore-only mode and nearby-only gathering. The player's reported position is restored when the task ends.
+- 🌠 **Meteor events:** Separate controls for catching falling stars and collecting drifting stars. The implementation observes request pacing and applies backoff when targets are no longer available.
+- 🍳 **Automatic cooking and eating:** Learn cooking and eating request templates by performing each action manually once in-game. The tool can maintain cooking stock and eat when stamina falls below a configurable threshold (default: `5`). It supports portable meal slots and food from inventory, with recovery confirmation and a cooldown after repeated failures.
+- 💰 **Automatic selling:** Visit the relevant in-game merchant or sell an item manually once to learn the selling request. The tool can sell eligible creatures in batches of up to 99, including color variants, while preserving crops, meals, and tools. Scheduled selling can be configured.
+- 🧭 **Quick travel:** Records travel destinations observed during normal in-game travel. Saved locations can be renamed, deleted, and used for one-click travel.
+- 📅 **Daily rewards:** Includes six built-in, tested reward sources. Other sources can learn their request templates after you claim the reward manually once. Select sources to claim and stop the process at any time.
+- 🔍 **Live creature radar and capture history:** Displays nearby creatures, category, rarity, distance, and coordinates. Supports rarity filters and manual capture actions. Color-variant creatures are marked in capture history.
+- 🔑 **Live session-key management:** Displays the key source and byte length. Supports reloading `keys-key1.bin` and importing a key through the dashboard from `.bin`, hexadecimal, Base64, or read-key JSON files.
+- 🐛 **Debug mode:** Provides synchronization and packet-handling logs, optional full packet capture to JSONL, and copy/clear controls. Logs are also mirrored to `server\debug.log`.
 
-<details>
-<summary>📸 看看本地仪表盘界面（简体中文 · 官方译名标签）</summary>
+### Dashboard preview
 
-![星布谷地本地仪表盘：自动化、每日领奖、自动出售与快速传送](server/data/ui/readme-dashboard.png)
+![Petit Planet local dashboard](server/data/ui/readme-dashboard.png)
 
-</details>
+### First-use guide
 
-<details>
-<summary>🧭 首次学习与各功能上手细节（展开查看）</summary>
+Many features learn a request template from a real action performed in the game:
 
-大多数功能通过回放一次真实请求来保持与游戏协议兼容，首次使用建议按下面顺序学习：
+- **Auto-capture:** Capture one creature manually, then enable auto-capture.
+- **Automatic cooking:** Cook a meal manually once to learn the cooking template, then eat once to learn the eating request and quick-slot behavior.
+- **Automatic selling:** Visit the in-game merchant or sell one item manually to learn the selling request.
+- **Quick travel:** Use an in-game map travel point once. The destination should then be recorded automatically.
+- **Tree chopping and mining:** Start with the default action counts and adjust them if needed. Enable teleport-assisted gathering to use the seek behavior; disable it to gather only nearby targets.
+- **Scene synchronization:** A manual scene-resynchronization operation is available. Background scene-refresh loops are not enabled by default.
 
-- **自动捕捉**：游戏内手动抓一只生物 → 开启「自动捕捉」。起始间隔与流水线并发只是初值，之后按服务器限速反馈自动调节。
-- **自动料理**：灶台手动烹饪一次常吃的菜（学习批量菜谱模板）+ 手动吃一次食物（学习进食请求与快捷栏）。优先直发进食请求，服务器回 `601` 时才重设 0 号格；3 秒内力气未 +3 记为未确认并换食物重试，连续 2 次未确认熔断 60 秒。
-- **自动出售**：去一次**格连商店**找 NPC **格连**（或手动出售一件物品）。「一键出售生物（每批 99）」只卖生物堆叠，包含焕彩个体，不动装备/工具/料理/作物。
-- **快速传送**：游戏内地图传送一次，点位自动入库，之后可重命名并一键传送。
-- **自动砍树 / 挖矿**：默认参数即可用；每棵 4 刀 / 每处 6 刀可按地图树矿硬度微调，勾选「自动瞬移采集」时按 `auto_seek` 参数跑图，取消勾选则只在身边 `6.5m` 内原地采集（不注入任何 `cmd 150` 位置包）。
-- **隐藏的自动刷新场景 / 快速 5001 同步**：引擎仍保留可用（cmd `5026` 原地重同步场景），卡片默认隐藏且全新配置保持关闭，不会后台自行循环刷场景。
+## Daily reward sources
 
-</details>
+Daily rewards send claim requests supported by built-in or learned templates. Requests are paced, and rewards already claimed are expected to be rejected by the server rather than granted twice. The tool does not automatically press in-game **Go to** or **Purchase** buttons.
 
-## 每日领奖来源对照
-
-每日领奖只发送真实可构包的领取请求，逐条核对回包返回码（请求间隔 `0.35s`、模块间 `1.2s`），已被领过的奖励会被服务器自动拒掉，不会重复领取，也不会替你点击「前往」或「购买」。
-
-| 来源键 | 卡片勾选框标签 | 协议依据与说明 | 默认状态 |
-| --- | --- | --- | --- |
-| `lomi` | 络米足迹 | `ClaimFootStepReward`：常驻/每日足迹与绕星球圈数奖励 | ✅ 内置已验证，勾选 |
-| `mail` | 飞件箱 | `FetchAllMail` / `TakeMailAttachment`：日常飞件与系统飞件附件 | ✅ 内置已验证，勾选 |
-| `express` | 星订单 | StarDash（协议 `StarExpress`）：`StarExpressClaimRiderReward` 配送能力奖励 | ✅ 内置已验证，勾选 |
-| `codex` | 万象收藏 | `CodexTakeSubTypeReward`：分类与收集度里程碑奖励 | ✅ 内置已验证，勾选 |
-| `market` | 星空街市 | `BazzarDailyRewardTake` / `TakeBazzarStartupReward`：每日交游与落地签到 | ✅ 内置已验证，勾选 |
-| `chef` | 烹饪能力等级 | `ReceiveChefLevelReward`：烹饪能力升级奖励 | ✅ 内置已验证，勾选 |
-| `act` | 活动中心 | `ActivityCenter...`：每日签到与活动进度奖励 | 手动领一次学习模板后勾选 |
-| `hab` | 星球建设 | 建设等级奖励（协议 `HabitatArchitect`，手机「星球建设」应用） | 手动领一次学习模板后勾选 |
-| `wheel` | 好运转盘 | 礼帽魔术大转盘奖励领取（协议 `PrizeWheel`） | 手动领一次学习模板后勾选 |
-| `season` | 赛季每日任务 | 协议 `SeasonDailyMission`，支持代入当前 TrackerId 领取 | 学习模板或代入 TrackerId 后勾选 |
-| `tree` | 星球树 | 星球树升级条件奖励（协议 `PlanetTree`） | 手动领一次学习模板后勾选 |
-| `stall` | 摊位收款 | 摊位收益收取（协议 `StallCollectMoney`） | 手动领一次学习模板后勾选 |
-
-> [!NOTE]
->
-> 游戏日常与签到按服务器时区每日 **06:00** 刷新。学习模板由开启抓包后的真实手动请求自动记录（缓存于本地状态文件），不需要你手动填写任何包体。赛季每日任务还会自动匹配 `SeasonDailyMissionNotify` 里的 TrackerId 字段批量代入。
-
-## 中文名称与术语说明
-
-- **界面与物品名**：生物、料理、物品显示名来自 `server/data/zh-names.json`（5081 条 ID→中文名对照，与官方物品中文名表同源一致）。后端内部匹配保持英文 `name` 不变，前端展示中文 `nameZh`。
-- **稀有度星级**：实时生物表中的 **1★ / 2★ / 3★** 对应官方品质 **普通品质 / 紫色品质（紫品质）/ 金色品质（金品质）**。
-- **焕彩个体**：`colorVariantId > 0` 的颜色变异特殊个体官方叫**焕彩**，与基础星级独立。
-- **菜谱与槽位词**：菜谱配料槽位已按官方槽位词（贝类、海鱼、海鲜、水果类、蔬菜类、谷物类、荤菜、鲜花等）全量汉化；品质标签 `(Rare)` / `(Stellar)` 显示为官方食材品质「**特优紫** / **顶级金**」。
-- **术语参考**：界面文案中的专有名词（飞件箱、星订单、星空街市、络米足迹、万象收藏、烹饪能力、力气、便携餐食包、镐斧、格连商店等）均参考游戏官方文本及 [MaaPetit](https://github.com/architect9331/MaaPetit) 公开中文术语校准。本项目与 MaaPetit 实现路线完全独立（MaaPetit 走图像识别 + 模拟键鼠，本项目走网络封包），并非其分支。
-
-## 便携与密钥持久化说明
-
-- 所有路径均相对于本文件夹，整目录可随意移动或拷贝到其他电脑。
-- 设置、学到的模板、背包缓存与历史记录保存在 `server\state-cache.json`；**停止运行后删除该文件**即可恢复干净配置。
-- 会话封包密钥缓存在 `server\keys-key1.bin`；手动密钥锁定状态保存在 `server\key-mode.json`（不改动 `client-config.json`）。
-- 手动密钥锁定开启期间，代理推送的实时密钥和国服流量推导的 K0 都不会覆盖你导入的密钥；取消勾选即恢复自动流量推导。
-- 同一时间只运行一个中继，启动器会先停掉旧的 relay / proxy 实例；本地 UDP 出口内部使用 `40000-40099` 端口段避免抓到自己。
-
-## 配置说明
-
-`client-config.json` 支持的字段（`region` 固定为 `asia`；自动生成 `token` 外通常无需改动）：
-
-| 字段 | 说明 | 默认值 |
+| Source key | Description | Initial availability |
 | --- | --- | --- |
-| `gameProcess` | WinDivert 监控的游戏进程名 | `"PetitPlanet"` |
-| `relayPort` | 代理与中继之间的 TCP 端口 | `9443` |
-| `token` | 本地认证令牌（为空时首次启动自动生成） | 自动生成 |
-| `serverHost` | 服务监听地址，请保持 `127.0.0.1` | `"127.0.0.1"` |
-| `region` | 固定区服标识 `asia`（Asia Exclusive） | `asia` |
+| `lomi` | Footstep and exploration milestone rewards | Built-in template |
+| `mail` | Mailbox and message attachments | Built-in template |
+| `express` | StarDash delivery rewards | Built-in template |
+| `codex` | Collection and Codex milestones | Built-in template |
+| `market` | Market daily and check-in rewards | Built-in template |
+| `chef` | Cooking skill-level rewards | Built-in template |
+| `act` | Activity Center check-in and progress rewards | Learn by claiming once manually |
+| `hab` | Planet-building level rewards | Learn by claiming once manually |
+| `wheel` | Prize Wheel rewards | Learn by claiming once manually |
+| `season` | Seasonal daily missions | Learn a template or provide the current TrackerId |
+| `tree` | Planet Tree upgrade-condition rewards | Learn by claiming once manually |
+| `stall` | Stall income collection | Learn by claiming once manually |
 
-<details>
-<summary>⚙️ 环境变量覆盖与密钥导入进阶用法</summary>
+Daily reset time follows the game server's configured timezone. Learned templates are stored in the local state cache. Seasonal daily missions can use the TrackerId observed in `SeasonDailyMissionNotify`.
 
-`Start-PetitPlanet.cmd` 支持以下环境变量（在启动前通过 `set PP_...=...` 设置）：
+## Terminology and names
 
-| 环境变量 | 作用 |
+- Creature, meal, and item display names may come from the project's local name data. Internal matching continues to use the identifiers expected by the implementation.
+- Creature rarity is displayed as 1-star, 2-star, or 3-star.
+- Color variants are separate from a creature's base rarity.
+- Recipe ingredient categories and quality labels use the terminology available in the bundled game data and UI.
+- This project is independent of [MaaPetit](https://github.com/architect9331/MaaPetit). MaaPetit uses image recognition and simulated keyboard/mouse input, while this project uses local network packet capture and protocol handling.
+
+## Portable data and key persistence
+
+- All paths are relative to the project folder, so the complete folder can be moved or copied to another computer.
+- Settings, learned templates, inventory cache, and history are stored in `server\state-cache.json`. Stop the tool and delete this file to reset the local state.
+- The current session key is cached in `server\keys-key1.bin`.
+- Manual key-lock state is stored in `server\key-mode.json`.
+- While manual key lock is enabled, automatically received keys will not overwrite the imported key. Disable the lock to return to automatic key handling.
+- Run only one relay instance at a time. The launcher attempts to stop previous relay/proxy instances before starting. The local UDP egress uses ports `40000–40099` to avoid capturing its own traffic.
+
+## Configuration
+
+`client-config.json` supports the following fields. The `region` value is fixed to `asia`; apart from the locally generated `token`, these settings generally do not need to be changed.
+
+| Field | Description | Default |
+| --- | --- | --- |
+| `gameProcess` | Game process monitored by WinDivert | `"PetitPlanet"` |
+| `relayPort` | TCP port between the proxy and relay | `9443` |
+| `token` | Local authentication token; generated on first launch if empty | Auto-generated |
+| `serverHost` | Local listening address; keep this as loopback | `"127.0.0.1"` |
+| `region` | Fixed region identifier for this edition | `"asia"` |
+
+### Launcher environment variables
+
+Set these variables before running `Start-PetitPlanet.cmd` if you need to override the defaults.
+
+| Variable | Description |
 | --- | --- |
-| `PP_PORT` | 中继 TCP 端口（默认 `9443`） |
-| `PP_HTTP` | 仪表盘 HTTP 端口（默认 `8787`） |
-| `PP_RELAY_ONLY` | 设为任意非空值时仅启动中继 + 仪表盘，不启动 WinDivert 代理 |
-| `PP_SKIP_STOP` | 启动前不结束已有的 relay / proxy 进程 |
+| `PP_PORT` | Relay TCP port (default: `9443`) |
+| `PP_HTTP` | Dashboard HTTP port (default: `8787`) |
+| `PP_RELAY_ONLY` | If set to a non-empty value, starts only the relay and dashboard; the WinDivert proxy is not started |
+| `PP_SKIP_STOP` | If set, skips stopping existing relay/proxy processes before startup |
 
+### Importing a session key
 
-**密钥导入文件格式**（在「会话状态」卡片点击「导入密钥」选择本地文件）：
-- 原始二进制 `.bin` 文件（长度需在 `16..65536` 字节之间）；
-- 纯十六进制文本（hex，允许空白分隔）；
-- Base64 文本；
-- read-key JSON：`{ "key1": "<base64>" }`。
+In the **Session Status** dashboard card, choose **Import Key** and select one of these formats:
 
-导入成功会立即写入 `server/keys-key1.bin` 并热应用到当前解码会话，无需重启中继。
+- Raw binary `.bin` file (16 to 65,536 bytes).
+- Plain hexadecimal text (whitespace is allowed).
+- Base64 text.
+- read-key JSON, for example: `{ "key1": "" }`.
 
-</details>
+After a successful import, the key is written to `server/keys-key1.bin` and applied to the active decoding session without restarting the relay.
 
-## 故障排查
+## Troubleshooting
 
-- **仪表盘打不开**：先看 `server\relay.err.log` 和 `server\relay.log`。多半是 `8787` 端口被占用，启动前设 `PP_HTTP=8790` 和 `PP_PORT=9444` 换端口再试。
-- **顶部一直停在「连接中」**：查看 `client\client.err.log` 和 `client\client.log`。确认游戏进程名与 `gameProcess` 一致、已同意 UAC；若杀毒软件拦截 WinDivert 驱动加载，请手动放行。
-- **没有生物 / 场景列表为空**：工具是在进场景之后才启动的。切换一次场景或重新登录即可；也可调用 `POST /api/refresh-scene`（JSON `{"mode":"resync"}`）立即重同步一次当前场景。
-- **国服自动捕捉报 retcode 145 后停了**：这是力气耗尽的正常保护，吃点食物恢复力气后重新打开自动捕捉开关即可。
-- **传送点位或缓存计数异常**：停止工具，删除 `server\state-cache.json` 后重新启动。
+- **The dashboard does not open:** Check `server\relay.err.log` and `server\relay.log`. Port `8787` may already be in use. Try setting `PP_HTTP=8790` and `PP_PORT=9444` before starting.
+- **The status stays on “Connecting”:** Check `client\client.err.log` and `client\client.log`. Confirm that the game process name matches `gameProcess`, approve the UAC prompt, and allow the WinDivert driver if security software blocks it.
+- **No creatures appear or the scene list is empty:** The tool may have started after the game entered the scene. Switch scenes or sign in again. You can also call `POST /api/refresh-scene` with JSON `{"mode":"resync"}` to request a one-time scene resynchronization.
+- **Auto-capture stops with return code `145`:** This is the stamina-protection behavior. Restore stamina in-game, then enable auto-capture again.
+- **Travel locations or cached counters look incorrect:** Stop the tool, delete `server\state-cache.json`, and restart.
 
-<details>
-<summary>🔬 协议与参数实现细节（国服坐标修复 · <a href="https://github.com/TunAnh0711/PetitPlanet-Photon">Photon</a> auto_seek）</summary>
+## Implementation notes: gathering and `auto_seek`
 
-**砍树 / 挖矿国服协议修正**：
-- 实体位置字段 `f4.f101` 是种植网格 `{gx, gz}`，世界坐标公式为 `x = (gx - 989) * 0.3 + 47.4`、`z = (gz - 509) * 0.3 + 28.2`（早期按 `gx/100` 换算导致目标偏离几十米）。
-- 距离判定实时使用客户端移动上报 `PlayMoveReq`（cmd `150`）中的真实浮点坐标，而非过期的实体初始坐标。
-- 挥击模板从手动 cmd `125` 挥击包学习（提取 `f4` 长度段与 `f16`），与捕捉模板分开持久化；内置国服实测砍树默认模板 `f2=1960, f16=2333, 4 个 f14 + 21 个 f15`。
-- 工具作业的 ACK 与 `cmd-34` 限速包独立处理，不再干扰自动捕捉的限速状态机。
+The gathering implementation uses an `auto_seek`-style flow:
 
-**[Photon](https://github.com/TunAnh0711/PetitPlanet-Photon) `auto_seek` 瞬移采集参数**：
-- 距目标曼哈顿距离 ≤ `gather_range`（默认 `6.5m`）时原地直接采集；超出范围但在 `seek_radius`（默认 `120m`，上限 `500m`）内时瞬移过去。
-- 瞬移落点为朝当前玩家位置后方偏移 `2.0m` 的站位点，落点上报后等待 `seek_settle_ms`（默认 `350ms`）站稳再挥击。
-- 单目标瞬移冷却 `4s` 并按顺序锁定目标，避免多目标之间来回跳动；任务完成、停止或异常退出都会把位置上报恢复为真实玩家坐标。
+- If the target is within `gather_range` (default: `6.5 m`), gather from the current position.
+- If the target is farther away but within `seek_radius` (default: `120 m`, maximum: `500 m`), move to the target before gathering.
+- The landing position is offset behind the target-facing position to provide a workable gathering position.
+- After reporting the new position, the tool waits for `seek_settle_ms` (default: `350 ms`) before performing the gathering action.
+- A per-target teleport cooldown (default: `4 seconds`) and target locking help avoid repeated jumps between targets.
+- When a task completes, is stopped, or exits unexpectedly, the implementation reports the player's actual position again.
 
-</details>
+These are implementation defaults and may need adjustment as game or server behavior changes.
 
-## 目录结构
+## Directory structure
 
-| 路径 | 说明 |
+| Path | Description |
 | --- | --- |
-| `Start-PetitPlanet.cmd` / `Stop-PetitPlanet.cmd` | 一键启动 / 停止入口（自提权） |
-| `runtime\node.exe` | 内置 Node.js 运行时 |
-| `client\` | WinDivert 抓包代理（`local-proxy.js`）与辅助脚本 |
-| `server\src\` | 本地中继（`relay.js`）、协议解码与自动化引擎（`decoder.js`）、网页仪表盘（`page.js`） |
-| `server\data\` | 官方中文名表 `zh-names.json`、UI 图标素材、协议命令名、引导密钥 |
-| `server\state-cache.json` | 运行时生成的学习状态与设置缓存（停止后可删除重置） |
-| `server\keys-key1.bin` | 运行时生成的当前会话封包密钥 |
-| `server\key-mode.json` | 运行时生成的手动密钥锁定标记 |
-| `shared\` | 本地隧道分帧与共享辅助模块 |
+| `Start-PetitPlanet.cmd` / `Stop-PetitPlanet.cmd` | Startup and shutdown launchers |
+| `runtime\node.exe` | Bundled Node.js runtime |
+| `client\` | WinDivert packet-capture proxy (`local-proxy.js`) and helper scripts |
+| `server\src\` | Local relay (`relay.js`), protocol decoder and automation engine (`decoder.js`), and web dashboard (`page.js`) |
+| `server\data\` | Local game-name data, UI assets, protocol command names, and key-related data |
+| `server\state-cache.json` | Runtime-generated settings and learned-template cache |
+| `server\keys-key1.bin` | Runtime-generated session-key cache |
+| `server\key-mode.json` | Runtime-generated manual-key-lock state |
+| `shared\` | Local tunnel framing and shared helper modules |
 
-## 致谢
+## Acknowledgements
 
-感谢以下项目及其作者（按 GitHub 仓库建立时间先后排序）：
+Thanks to the projects and contributors whose public work provided terminology, research context, or implementation inspiration:
 
-- **[MaaPetit](https://github.com/architect9331/MaaPetit)**：《星布谷地》图像识别自动化小助手，为本项目提供了官方中文玩法、物品与品质术语的重要参照。
-- **[PetitPlanet-Iris](https://github.com/thunderpub/PetitPlanet-Iris)**：Iris 游戏内辅助面板，为采集、钓鱼等功能玩法与交互设计提供参考。
-- **[migu-assistant（米谷助手）](https://github.com/frigidluck/migu-assistant)**：只读内存生物雷达（附带图鉴与历史记录），为生物图鉴展示提供参考。
-- **[PetitPlanet-Photon](https://github.com/TunAnh0711/PetitPlanet-Photon)**：[Photon](https://github.com/TunAnh0711/PetitPlanet-Photon) 游戏内辅助套件，为自动捕捉节奏与 `auto_seek` 瞬移采集参数提供参考。
-- **[mheiris](https://github.com/goodbyeandgoodriddance/mheiris)**：上游作者早期的本地抓包伴侣（自动捕捉、进食、烹饪与场景重载），是 ptpltools 系列的同门前身。
-- **[petit-pro](https://github.com/yoko008/petit-pro)**：PC 协议挂与安卓逆向移植研究项目，为砍树/挖矿协议实现及中文名目录数据提供参考。
-- **[ptpltools](https://github.com/goodbyeandgoodriddance/ptpltools)**：本项目直接 fork 的上游基础，提供本地抓包中继、WinDivert 代理与网页仪表盘框架。
+- **[Legebriand/ptpltools-cn](https://github.com/Legebriand/ptpltools-cn):** The direct source repository for this Asia fork and the basis for its CN-derived features.
+- **[ptpltools](https://github.com/goodbyeandgoodriddance/ptpltools):** The upstream project that provides the local packet-capture relay, WinDivert proxy, and dashboard foundation.
+- **[MaaPetit](https://github.com/architect9331/MaaPetit):** Referenced for game terminology and item/quality naming.
+- **[PetitPlanet-Iris](https://github.com/thunderpub/PetitPlanet-Iris):** Referenced for feature and interaction ideas.
+- **[migu-assistant](https://github.com/frigidluck/migu-assistant):** A read-only creature radar with collection and history features.
+- **[PetitPlanet-Photon](https://github.com/TunAnh0711/PetitPlanet-Photon):** Referenced for gathering behavior and `auto_seek`-style parameters.
+- **[mheiris](https://github.com/goodbyeandgoodriddance/mheiris):** An earlier local packet-capture companion from the same project lineage.
+- **[petit-pro](https://github.com/yoko008/petit-pro):** A protocol research and Android reverse-engineering project referenced during feature research.
+
+---
+
+**Direct fork source:** [Legebriand/ptpltools-cn](https://github.com/Legebriand/ptpltools-cn)  
+**Edition:** Asia Exclusive  
+**Status:** Unofficial community project, provided as-is.
